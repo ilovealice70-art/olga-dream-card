@@ -61,7 +61,33 @@
   .share { background: #fff; color: #B24B63; box-shadow: 0 4px 12px rgba(194,102,122,.15); }
 
   .addr { text-align: center; font-size: 13px; color: #9A6672; margin-top: 16px; line-height: 1.6; }
-  .toast { position: fixed; left: 50%; bottom: calc(28px + env(safe-area-inset-bottom)); transform: translateX(-50%) translateY(20px); background: rgba(94,47,58,.92); color: #fff; font-size: 15px; padding: 12px 18px; border-radius: 14px; opacity: 0; transition: .25s; pointer-events: none; width: max-content; max-width: 88vw; text-align: center; line-height: 1.5; }
+  .sheet { position: fixed; inset: 0; z-index: 10; display: none; align-items: flex-end; justify-content: center; background: rgba(94,47,58,.45); }
+  .sheet.on { display: flex; }
+  .box { position: relative; width: 100%; max-width: 480px; max-height: 94vh; max-height: 94dvh; overflow-y: auto; background: #FFF6F7; border-radius: 26px 26px 0 0; padding: 22px 20px calc(20px + env(safe-area-inset-bottom)); }
+  .box h2 { font-size: 22px; color: #5E2F3A; }
+  .box .sub { font-size: 15px; color: #8A5560; margin: 4px 0 14px; line-height: 1.5; }
+  .x { position: absolute; right: 12px; top: 12px; width: 48px; height: 48px; border: 0; background: none; font-size: 28px; line-height: 1; color: #8A5560; cursor: pointer; }
+  .box label.f { display: block; font-size: 16px; font-weight: 700; color: #5E2F3A; margin-bottom: 12px; }
+  .box .f input, .box .f textarea { display: block; width: 100%; margin-top: 6px; font: inherit; font-weight: 400; font-size: 17px; color: #4A2730; background: #fff; border: 1.5px solid #D9A3AF; border-radius: 14px; padding: 12px 14px; -webkit-appearance: none; appearance: none; }
+  .box .f textarea { height: 104px; resize: none; line-height: 1.5; }
+  .box .f input:focus, .box .f textarea:focus { outline: 2px solid #C2526B; border-color: transparent; }
+  .trap { position: absolute; left: -9999px; }
+  .agree { display: flex; align-items: center; gap: 10px; min-height: 48px; font-size: 16px; color: #5E2F3A; cursor: pointer; }
+  .agree input { width: 24px; height: 24px; flex-shrink: 0; accent-color: #C2526B; }
+  .box details { font-size: 14px; color: #7A4853; line-height: 1.6; margin-bottom: 8px; }
+  .box summary { padding: 6px 0; text-decoration: underline; cursor: pointer; }
+  .err { font-size: 16px; color: #B3261E; line-height: 1.5; margin-bottom: 10px; }
+  .err:empty { display: none; }
+  .send { width: 100%; height: 56px; border: 0; border-radius: 99px; font: inherit; font-size: 18px; font-weight: 700; color: #fff; background: #C2526B; cursor: pointer; }
+  .send:disabled { opacity: .6; }
+  .alt { display: none; margin-top: 10px; height: 52px; border-radius: 99px; align-items: center; justify-content: center; font-size: 17px; font-weight: 700; color: #B24B63; background: #fff; border: 1.5px solid #D9A3AF; }
+  .alt.on { display: flex; }
+  .done { display: none; text-align: center; padding: 26px 0 8px; }
+  .done p { font-size: 17px; line-height: 1.6; margin: 10px 0 22px; }
+  .sheet.ok form, .sheet.ok .head { display: none; }
+  .sheet.ok .done { display: block; }
+
+  .toast { z-index: 20; position: fixed; left: 50%; bottom: calc(28px + env(safe-area-inset-bottom)); transform: translateX(-50%) translateY(20px); background: rgba(94,47,58,.92); color: #fff; font-size: 15px; padding: 12px 18px; border-radius: 14px; opacity: 0; transition: .25s; pointer-events: none; width: max-content; max-width: 88vw; text-align: center; line-height: 1.5; }
   .toast.on { opacity: 1; transform: translateX(-50%) translateY(0); }
 </style>
 </head>
@@ -96,8 +122,9 @@
     <a href="tel:01076430779"><svg class="i" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>전화</a>
     <a href="sms:01076430779" class="js-sms"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="13" rx="3"/><path d="M3.5 7l8.5 6 8.5-6"/></svg>문자</a>
     <a href="sms:01076430779" class="js-sms" data-body="[올가드림뷰티 예약 문의]&#10;성함: &#10;희망 날짜: &#10;희망 시간: &#10;관리 종류: "><svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/><circle cx="12" cy="15" r="1.3" fill="#C2667A"/></svg>예약하기</a>
-    <button type="button" class="wide" id="kakao"><svg class="i" viewBox="0 0 24 24"><path d="M12 4c5 0 9 3 9 7s-4 7-9 7c-1 0-2-.1-3-.4L5 20l1-3.5C4.2 15.2 3 13.2 3 11c0-4 4-7 9-7z"/><circle cx="8.5" cy="11" r=".9" fill="#C2667A"/><circle cx="12" cy="11" r=".9" fill="#C2667A"/><circle cx="15.5" cy="11" r=".9" fill="#C2667A"/></svg>카카오톡</button>
-    <a class="wide" href="https://map.naver.com/p/search/%EC%A0%84%EC%A3%BC%EC%8B%9C%20%EC%99%84%EC%82%B0%EA%B5%AC%20%ED%9A%A8%EC%9E%90%EB%8F%991%EA%B0%80%20411-2" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24"><path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>오시는 길</a>
+    <button type="button" id="ask" aria-haspopup="dialog"><svg class="i" viewBox="0 0 24 24"><path d="M14 4H6a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-8"/><path d="M8 13h5M8 17h7"/><path d="M19.5 3.5a1.6 1.6 0 0 1 2.2 2.2L15 12.4l-3 .8.8-3z"/></svg>문의하기</button>
+    <button type="button" id="kakao"><svg class="i" viewBox="0 0 24 24"><path d="M12 4c5 0 9 3 9 7s-4 7-9 7c-1 0-2-.1-3-.4L5 20l1-3.5C4.2 15.2 3 13.2 3 11c0-4 4-7 9-7z"/><circle cx="8.5" cy="11" r=".9" fill="#C2667A"/><circle cx="12" cy="11" r=".9" fill="#C2667A"/><circle cx="15.5" cy="11" r=".9" fill="#C2667A"/></svg>카카오톡</button>
+    <a href="https://map.naver.com/p/search/%EC%A0%84%EC%A3%BC%EC%8B%9C%20%EC%99%84%EC%82%B0%EA%B5%AC%20%ED%9A%A8%EC%9E%90%EB%8F%991%EA%B0%80%20411-2" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24"><path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>오시는 길</a>
   </nav>
 
   <a class="coupon" href="tel:01076430779" aria-label="이벤트 전화 문의">
@@ -117,6 +144,38 @@
 
   <p class="addr">전주시 완산구 효자동1가 411-2<br>010-7643-0779</p>
 </main>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="문의하기">
+  <div class="box">
+    <button type="button" class="x" id="close" aria-label="닫기">×</button>
+    <div class="head">
+      <h2 class="batang">문의하기</h2>
+      <p class="sub">남겨 주시면 확인 후 연락드리겠습니다.</p>
+    </div>
+    <form id="form" novalidate>
+      <label class="f">성함<input name="name" maxlength="30" autocomplete="name"></label>
+      <label class="f">연락처<input name="phone" type="tel" inputmode="tel" maxlength="20" autocomplete="tel" placeholder="010-0000-0000"></label>
+      <label class="f">문의 내용<textarea name="message" maxlength="1000" placeholder="궁금한 점을 적어 주세요. 질병·복용약 같은 건강 정보는 적지 말아 주세요."></textarea></label>
+      <div class="trap" aria-hidden="true"><input name="website" tabindex="-1" autocomplete="off"></div>
+      <label class="agree"><input type="checkbox" name="agree">개인정보 수집·이용에 동의합니다 (필수)</label>
+      <details>
+        <summary>동의 내용 보기</summary>
+        수집 항목: 성함, 연락처, 문의 내용<br>
+        이용 목적: 문의 확인과 답변 연락<br>
+        보유 기간: 답변 완료 후 3개월 이내 삭제<br>
+        처리 위탁: Supabase(전송 서버), Resend(메일 발송, 해외 업체)<br>
+        동의하지 않으셔도 되며, 이 경우 전화나 문자로 문의하실 수 있습니다.
+      </details>
+      <p class="err" id="err" role="alert"></p>
+      <button type="submit" class="send" id="send">문의 보내기</button>
+      <a class="alt" id="alt" href="sms:01076430779">문자로 보내기</a>
+    </form>
+    <div class="done">
+      <h2 class="batang">문의가 접수되었습니다</h2>
+      <p>확인 후 연락드리겠습니다.<br>감사합니다.</p>
+      <button type="button" class="send" id="doneBtn">닫기</button>
+    </div>
+  </div>
+</div>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -135,6 +194,54 @@
 
   document.getElementById('kakao').addEventListener('click', () => {
     toast('카카오톡 채널은 준비 중입니다. 전화나 문자로 문의해 주세요.');
+  });
+
+  // 문의하기: 전송 서버(Supabase) → Resend → 원장님 메일
+  const ASK_URL = 'https://dgoicyyuffruircrypcr.supabase.co/functions/v1/card-inquiry';
+  const ASK_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRnb2ljeXl1ZmZydWlyY3J5cGNyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc1MjQyNDIsImV4cCI6MjExMzEwMDI0Mn0.XfbWEXARzaXn01MY2U-apldSudiPWDtlyFgNssKzSHQ'; // 공개용 키
+  const $ = (id) => document.getElementById(id);
+  const sheet = $('sheet'), form = $('form');
+  const hideSheet = () => { sheet.classList.remove('on'); document.body.style.overflow = ''; $('ask').focus(); };
+  const closeSheet = () => { if (history.state && history.state.ask) history.back(); else hideSheet(); };
+  $('ask').addEventListener('click', () => {
+    sheet.classList.remove('ok'); $('err').textContent = ''; $('alt').classList.remove('on');
+    sheet.classList.add('on'); document.body.style.overflow = 'hidden';
+    history.pushState({ ask: 1 }, ''); // 휴대폰 뒤로가기로 창만 닫히게
+    $('close').focus();
+  });
+  addEventListener('popstate', () => { if (sheet.classList.contains('on')) hideSheet(); });
+  $('close').addEventListener('click', closeSheet);
+  $('doneBtn').addEventListener('click', closeSheet);
+  sheet.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeSheet(); });
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const f = form.elements, err = $('err'), btn = $('send');
+    const name = f.name.value.trim(), phone = f.phone.value.trim(), message = f.message.value.trim();
+    const n = phone.replace(/\D/g, '').length;
+    const bad = !name ? ['name', '성함을 적어 주세요.']
+      : n < 9 || n > 11 ? ['phone', '연락처를 다시 확인해 주세요.']
+      : !message ? ['message', '문의 내용을 적어 주세요.']
+      : !f.agree.checked ? ['agree', '개인정보 수집·이용에 동의해 주세요.'] : null;
+    $('alt').classList.remove('on');
+    if (bad) { err.textContent = bad[1]; f[bad[0]].focus(); return; }
+    err.textContent = ''; btn.disabled = true; btn.textContent = '보내는 중입니다';
+    const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 20000);
+    try {
+      const r = await fetch(ASK_URL, {
+        method: 'POST', signal: ctl.signal,
+        headers: { 'Content-Type': 'application/json', apikey: ASK_KEY, Authorization: `Bearer ${ASK_KEY}` },
+        body: JSON.stringify({ name, phone, message, agree: true, website: f.website.value }),
+      });
+      if (!r.ok) throw new Error(r.status);
+      form.reset(); sheet.classList.add('ok'); $('doneBtn').focus();
+    } catch (_) {
+      err.textContent = '전송하지 못했습니다. 아래 버튼을 누르면 적으신 내용을 문자로 보내실 수 있습니다.';
+      $('alt').href = `sms:01076430779${isIOS ? '&' : '?'}body=${encodeURIComponent(`[명함 문의]\n성함: ${name}\n연락처: ${phone}\n${message}`)}`;
+      $('alt').classList.add('on');
+    } finally {
+      clearTimeout(timer); btn.disabled = false; btn.textContent = '문의 보내기';
+    }
   });
 
   document.getElementById('share').addEventListener('click', async () => {
